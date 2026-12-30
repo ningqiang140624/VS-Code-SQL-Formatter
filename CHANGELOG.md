@@ -5,6 +5,14 @@ All notable changes to this extension are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-30
+
+维护性重新发布：修正 CI / 发布工作流，并同步发布 0.1.0 之后的文档与打包配置修订，功能与 0.1.0 一致。
+
+### Fixed
+
+- CI 与发布工作流：多行 `run` 脚本改用正确的块标量语法，`actions/checkout` 改为按 ref 拉取以兼容 SHA-256 对象格式的仓库。
+
 ## [0.1.0] - 2026-12-30
 
 First public preview release.

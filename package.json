@@ -2,7 +2,7 @@
   "name": "sql-formatter-validator",
   "displayName": "SQL 格式化与校验",
   "description": "支持 20 种 SQL 方言的离线 SQL 格式化与实时语法校验插件：39 项配置、中英文界面、零外部依赖。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "ningqiang140624",
   "license": "MIT",
   "icon": "media/icon.png",
