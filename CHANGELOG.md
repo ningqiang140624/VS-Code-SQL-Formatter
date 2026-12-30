@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- CI 与发布工作流：多行 `run` 脚本改用正确的块标量语法；仓库对象格式由 SHA-256 转换为 SHA-1，使 `actions/checkout` 等 GitHub Actions 能正常拉取代码。
+- CI 与发布工作流：多行 `run` 脚本改用正确的块标量语法；仓库使用 SHA-256 对象格式，工作流在 `actions/checkout` 前先以该格式初始化工作区并按 ref 拉取代码。
 
 ## [0.1.0] - 2026-12-30
 

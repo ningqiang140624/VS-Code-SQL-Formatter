@@ -13,7 +13,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # This repository uses the SHA-256 object format. actions/checkout runs
+      # `git init` with the default SHA-1 format, so pre-create the repository
+      # and fetch by ref name instead of by raw commit id.
+      - name: Prepare SHA-256 git repository
+        run: git init --object-format=sha256 .
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
