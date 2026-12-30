@@ -57,19 +57,25 @@ npx ovsx publish build/sql-formatter-validator.vsix -p "$OVSX_PAT" --skip-duplic
 - 发布后扩展先显示为 *Deactivated*，数秒后激活；刷新 <https://open-vsx.org/extension/ningqiang140624/sql-formatter-validator> 检查描述、README、图标、分类是否正常。
 - 如需撤回：`npx ovsx unpublish ningqiang140624.sql-formatter-validator -p "$OVSX_PAT"`（谨慎操作，用户侧缓存有延迟）。
 
-## 4. GitHub Actions 发布
+## 4. GitHub Actions 构建与发布
 
 仓库内置两个工作流：
 
-- `.github/workflows/ci.yml`：push / PR 时执行类型检查、单元测试、生产构建和 VSIX 打包（不上传、不发布）。
-- `.github/workflows/release.yml`：`workflow_dispatch` 手动触发（可勾选 `publish`），或推送 `v*` 标签时校验 tag 与
-  `package.json` 的 `version` 一致后打包并发布到 Open VSX。
+- `.github/workflows/ci.yml`：push 到 `main` / PR 时执行类型检查、单元测试、生产构建和 VSIX 打包，并上传
+  `vsix` artifact（不创建 Release）。
+- `.github/workflows/release.yml`：
+  - 推送 `v*` 标签时校验 tag 与 `package.json` 的 `version` 一致，运行测试、打包 VSIX，并创建或更新该标签的
+    GitHub Release：标题为标签名，正文取自 `CHANGELOG.md` 对应版本段落，附件为
+    `build/sql-formatter-validator.vsix`；同时上传 `vsix` artifact。
+  - `workflow_dispatch` 手动触发时默认只验证打包；勾选 `publish` 后额外发布到 Open VSX（用于手动补发，需配置
+    `OVSX_PAT`）。
 
 启用步骤：
 
-1. 在 GitHub 仓库 `Settings → Secrets and variables → Actions` 新建 `OVSX_PAT`。
-2. 建议在 `Settings → Environments` 新建 `openvsx` 环境，设置 required reviewers，防止误发布（`release.yml` 已声明 `environment: openvsx`）。
-3. 首次发布建议使用 **Actions → release → Run workflow**，勾选 `publish`（或不勾选先验证打包产物）。
+1. 发布 GitHub Release 无需额外配置：工作流已声明 `contents: write`，直接推送 `v*` 标签即可（若仓库策略限制写权限，在
+   `Settings → Actions → General → Workflow permissions` 允许）。
+2. 如需手动发布到 Open VSX：在仓库 `Settings → Secrets and variables → Actions` 新建 `OVSX_PAT`，再通过
+   **Actions → release → Run workflow** 勾选 `publish`。
 
 ## 5. 版本发布流程
 
@@ -78,10 +84,12 @@ npx ovsx publish build/sql-formatter-validator.vsix -p "$OVSX_PAT" --skip-duplic
 # 2. 提交并打标签
 git add -A && git commit -m "release: v0.1.0"
 git tag v0.1.0
-git push origin main --follow-tags
+git push origin main
+git push origin v0.1.0
 ```
 
-`release.yml` 会校验 `v<tag>` 与 `package.json` 的 `version` 一致后再发布。
+`release.yml` 会校验 `v<tag>` 与 `package.json` 的 `version` 一致，随后创建/更新该标签对应的 GitHub Release 并上传
+VSIX。标签推送后到仓库的 **Releases** 页面确认附件已生成。
 
 ## 6. 发布前检查清单
 

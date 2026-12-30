@@ -7,12 +7,12 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the packaged VSIX to Open VSX
+        description: Also publish the packaged VSIX to Open VSX (requires OVSX_PAT secret)
         type: boolean
         default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: release-${{ github.ref }}
@@ -21,7 +21,6 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
-    environment: openvsx
     steps:
       # This repository uses the SHA-256 object format, which actions/checkout
       # cannot fetch yet (it initializes a SHA-1 repository). Clone manually.
@@ -53,8 +52,27 @@ jobs:
         with:
           name: vsix
           path: build/sql-formatter-validator.vsix
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v hdr="## [${version}]" '
+            index($0, hdr) == 1 { flag = 1; next }
+            flag && /^## \[/ { exit }
+            flag { print }
+          ' CHANGELOG.md > release-notes.md
+          test -s release-notes.md || echo "${GITHUB_REF_NAME}" > release-notes.md
+          if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" build/sql-formatter-validator.vsix --clobber --repo "${GITHUB_REPOSITORY}"
+            gh release edit "${GITHUB_REF_NAME}" --notes-file release-notes.md --repo "${GITHUB_REPOSITORY}"
+          else
+            gh release create "${GITHUB_REF_NAME}" build/sql-formatter-validator.vsix \
+              --title "${GITHUB_REF_NAME}" --notes-file release-notes.md --repo "${GITHUB_REPOSITORY}"
+          fi
       - name: Publish to Open VSX
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.publish
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: npx ovsx publish build/sql-formatter-validator.vsix -p "$OVSX_PAT" --skip-duplicate
