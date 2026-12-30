@@ -120,6 +120,34 @@ describe('extension wiring', () => {
     expect(flat).toHaveLength(1);
     expect(flat[0].newText).toBe('SELECT\n  a,\n  b\nFROM\n  t;');
   });
+
+  it('applies SQLinForm-style formatting settings read from configuration', async () => {
+    const doc = mock.makeDocument('D:/work/style.sql', 'mysql', 'select a as x, bbbb as yy from t;');
+    setup([doc]);
+    await mock.workspace.getConfiguration('sqlkit').update('format.alignAliases', true, mock.ConfigurationTarget.Global);
+    mock.__setActiveEditor(makeEditor(doc));
+    await mock.commands.executeCommand('sqlkit.formatDocument');
+    expect(doc.getText()).toBe('SELECT\n  a    AS x,\n  bbbb AS yy\nFROM\n  t;');
+  });
+
+  it('applies the new clause and structure settings from configuration', async () => {
+    const doc = mock.makeDocument(
+      'D:/work/style2.sql',
+      'mysql',
+      'select a from t where x = 1 and y = 2;',
+    );
+    setup([doc]);
+    const config = mock.workspace.getConfiguration('sqlkit');
+    await config.update('format.newlineAfterWhere', false, mock.ConfigurationTarget.Global);
+    await config.update('format.indentWhereLogicalOperators', true, mock.ConfigurationTarget.Global);
+    await config.update('format.bracketSpacing', 'oneInside', mock.ConfigurationTarget.Global);
+    await config.update('format.insertItemsPerLine', 1, mock.ConfigurationTarget.Global);
+    await config.update('format.caseThenNewlineBefore', true, mock.ConfigurationTarget.Global);
+    await config.update('format.initialIndent', 2, mock.ConfigurationTarget.Global);
+    mock.__setActiveEditor(makeEditor(doc));
+    await mock.commands.executeCommand('sqlkit.formatDocument');
+    expect(doc.getText()).toBe('  SELECT\n    a\n  FROM\n    t\n  WHERE x = 1\n      AND y = 2;');
+  });
 });
 
 describe('validation integration', () => {

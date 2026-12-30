@@ -77,7 +77,11 @@ export class FormattingService {
       const fullRange = new vscode.Range(document.positionAt(0), document.positionAt(text.length));
       return [vscode.TextEdit.replace(fullRange, result.text)];
     } catch (err) {
-      this.showFormatError(err, detection.language);
+      if (silent) {
+        this.log(`[format] onSave skipped (parse/format error): ${summarizeFormatError(err)}`);
+      } else {
+        this.showFormatError(err, detection.language);
+      }
       return [];
     }
   }

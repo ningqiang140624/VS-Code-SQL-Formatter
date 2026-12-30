@@ -1,8 +1,8 @@
 {
   "name": "sql-formatter-validator",
   "displayName": "SQL 格式化与校验",
-  "description": "支持 20 种 SQL 方言的离线 SQL 格式化与实时语法校验插件：39 项配置、中英文界面、零外部依赖。",
-  "version": "0.1.1",
+  "description": "支持 20 种 SQL 方言的离线 SQL 格式化与实时语法校验插件：90 项配置、中英文界面、零外部依赖。",
+  "version": "0.2.3",
   "publisher": "ningqiang140624",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -262,6 +262,28 @@
           "scope": "language-overridable",
           "markdownDescription": "%cfg.format.indentSize.markdownDescription%"
         },
+        "sqlkit.format.indentStyle": {
+          "type": "string",
+          "default": "standard",
+          "enum": [
+            "standard",
+            "tabularLeft",
+            "tabularRight"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.indentStyle.enumDescription.0%",
+            "%cfg.format.indentStyle.enumDescription.1%",
+            "%cfg.format.indentStyle.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.indentStyle.description%"
+        },
+        "sqlkit.format.indentLogicalOperators": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.indentLogicalOperators.description%"
+        },
         "sqlkit.format.expressionWidth": {
           "type": "integer",
           "default": 50,
@@ -303,6 +325,382 @@
           "default": false,
           "scope": "language-overridable",
           "description": "%cfg.format.newlineBeforeSemicolon.description%"
+        },
+        "sqlkit.format.commaStyle": {
+          "type": "string",
+          "default": "trailing",
+          "enum": [
+            "trailing",
+            "leading"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.commaStyle.enumDescription.0%",
+            "%cfg.format.commaStyle.enumDescription.1%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.format.commaStyle.description%"
+        },
+        "sqlkit.format.commasPerLine": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 10,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.commasPerLine.markdownDescription%"
+        },
+        "sqlkit.format.commaSpacing": {
+          "type": "string",
+          "default": "after",
+          "enum": [
+            "after",
+            "none",
+            "before",
+            "around"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.commaSpacing.enumDescription.0%",
+            "%cfg.format.commaSpacing.enumDescription.1%",
+            "%cfg.format.commaSpacing.enumDescription.2%",
+            "%cfg.format.commaSpacing.enumDescription.3%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.format.commaSpacing.description%"
+        },
+        "sqlkit.format.alignAliases": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.alignAliases.description%"
+        },
+        "sqlkit.format.aliasPosition": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 300,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.aliasPosition.markdownDescription%"
+        },
+        "sqlkit.format.alignEquals": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.alignEquals.description%"
+        },
+        "sqlkit.format.alignComments": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.alignComments.description%"
+        },
+        "sqlkit.format.alignCommas": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.alignCommas.description%"
+        },
+        "sqlkit.format.newlineBeforeLineComment": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.newlineBeforeLineComment.description%"
+        },
+        "sqlkit.format.blankLineAroundSetOperators": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.blankLineAroundSetOperators.description%"
+        },
+        "sqlkit.format.stackGroupByList": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "description": "%cfg.format.stackGroupByList.description%"
+        },
+        "sqlkit.format.stackOrderByList": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "description": "%cfg.format.stackOrderByList.description%"
+        },
+        "sqlkit.format.newlineAfterFrom": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "description": "%cfg.format.newlineAfterFrom.description%"
+        },
+        "sqlkit.format.newlineAfterWhere": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "description": "%cfg.format.newlineAfterWhere.description%"
+        },
+        "sqlkit.format.newlineAfterHaving": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "description": "%cfg.format.newlineAfterHaving.description%"
+        },
+        "sqlkit.format.indentWhereLogicalOperators": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.indentWhereLogicalOperators.description%"
+        },
+        "sqlkit.format.indentHavingLogicalOperators": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.indentHavingLogicalOperators.description%"
+        },
+        "sqlkit.format.indentJoinOnLogicalOperators": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.indentJoinOnLogicalOperators.description%"
+        },
+        "sqlkit.format.newlineBeforeJoinOn": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.newlineBeforeJoinOn.description%"
+        },
+        "sqlkit.format.newlineAfterJoinOn": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.newlineAfterJoinOn.description%"
+        },
+        "sqlkit.format.alignJoinOnLogicalOperators": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.alignJoinOnLogicalOperators.description%"
+        },
+        "sqlkit.format.conditionBracketStyle": {
+          "type": "enum",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "expand",
+            "stacked"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.conditionBracketStyle.enumDescription.0%",
+            "%cfg.format.conditionBracketStyle.enumDescription.1%",
+            "%cfg.format.conditionBracketStyle.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.format.conditionBracketStyle.description%"
+        },
+        "sqlkit.format.caseCompactWidth": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 200,
+          "scope": "language-overridable",
+          "description": "%cfg.format.caseCompactWidth.description%"
+        },
+        "sqlkit.format.caseWhenNewlineAfter": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.caseWhenNewlineAfter.description%"
+        },
+        "sqlkit.format.caseThenNewlineBefore": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.caseThenNewlineBefore.description%"
+        },
+        "sqlkit.format.caseThenNewlineAfter": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.caseThenNewlineAfter.description%"
+        },
+        "sqlkit.format.caseElseNewlineAfter": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.caseElseNewlineAfter.description%"
+        },
+        "sqlkit.format.caseKeywordNewline": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.caseKeywordNewline.description%"
+        },
+        "sqlkit.format.insertItemsPerLine": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 10,
+          "scope": "language-overridable",
+          "description": "%cfg.format.insertItemsPerLine.description%"
+        },
+        "sqlkit.format.singleLineInsert": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.singleLineInsert.description%"
+        },
+        "sqlkit.format.expandCreateTable": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.expandCreateTable.description%"
+        },
+        "sqlkit.format.overBracketNewlineBefore": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.overBracketNewlineBefore.description%"
+        },
+        "sqlkit.format.bracketSpacing": {
+          "type": "enum",
+          "default": "none",
+          "enum": [
+            "none",
+            "noAround",
+            "oneInside",
+            "oneOutside",
+            "oneAround"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.bracketSpacing.enumDescription.0%",
+            "%cfg.format.bracketSpacing.enumDescription.1%",
+            "%cfg.format.bracketSpacing.enumDescription.2%",
+            "%cfg.format.bracketSpacing.enumDescription.3%",
+            "%cfg.format.bracketSpacing.enumDescription.4%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.format.bracketSpacing.description%"
+        },
+        "sqlkit.format.emptyLines": {
+          "type": "enum",
+          "default": "all",
+          "enum": [
+            "all",
+            "one",
+            "none"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.emptyLines.enumDescription.0%",
+            "%cfg.format.emptyLines.enumDescription.1%",
+            "%cfg.format.emptyLines.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.format.emptyLines.description%"
+        },
+        "sqlkit.format.smallStatementWidth": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 500,
+          "scope": "language-overridable",
+          "description": "%cfg.format.smallStatementWidth.description%"
+        },
+        "sqlkit.format.doubleNewlineAfterSemicolon": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.doubleNewlineAfterSemicolon.description%"
+        },
+        "sqlkit.format.alignOperators": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.alignOperators.description%"
+        },
+        "sqlkit.format.alignConcat": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.alignConcat.description%"
+        },
+        "sqlkit.format.newlineBeforeConcat": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.newlineBeforeConcat.description%"
+        },
+        "sqlkit.format.newlineAfterConcat": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.newlineAfterConcat.description%"
+        },
+        "sqlkit.format.blockCommentNewline": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.blockCommentNewline.description%"
+        },
+        "sqlkit.format.convertLineComments": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.convertLineComments.description%"
+        },
+        "sqlkit.format.initialIndent": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 40,
+          "scope": "language-overridable",
+          "description": "%cfg.format.initialIndent.description%"
+        },
+        "sqlkit.format.keepFirstLineIndent": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.keepFirstLineIndent.description%"
+        },
+        "sqlkit.format.customKeywords": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.customKeywords.markdownDescription%"
+        },
+        "sqlkit.format.customFunctions": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.customFunctions.markdownDescription%"
+        },
+        "sqlkit.format.noFormatStart": {
+          "type": "string",
+          "default": "sql-formatter: off",
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.noFormatStart.markdownDescription%"
+        },
+        "sqlkit.format.noFormatEnd": {
+          "type": "string",
+          "default": "sql-formatter: on",
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.noFormatEnd.markdownDescription%"
+        },
+        "sqlkit.format.finalNewline": {
+          "type": "string",
+          "default": "preserve",
+          "enum": [
+            "preserve",
+            "always",
+            "never"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.finalNewline.enumDescription.0%",
+            "%cfg.format.finalNewline.enumDescription.1%",
+            "%cfg.format.finalNewline.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.format.finalNewline.description%"
         },
         "sqlkit.format.paramTypes": {
           "type": "object",

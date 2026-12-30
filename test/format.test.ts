@@ -135,6 +135,17 @@ describe('formatDocumentText', () => {
     );
   });
 
+  it('formats parseable statements and keeps a broken mid-edit statement verbatim', () => {
+    const doc = "select a,b from t;\ninsert into t (a) values ('broken);\nselect c,d from u;\n";
+    const out = formatDocumentText(doc, settings(), editor, 'mysql');
+    expect(out.changed).toBe(true);
+    expect(out.text).toBe(
+      "SELECT\n  a,\n  b\nFROM\n  t;\ninsert into t (a) values ('broken);\nselect c,d from u;\n",
+    );
+    // A second pass is stable even though the broken statement is still present.
+    expect(formatDocumentText(out.text, settings(), editor, 'mysql').changed).toBe(false);
+  });
+
   it('respects -- sql-formatter: off/on directives and keeps protected lines verbatim', () => {
     const input = [
       'select a,b from t;',
@@ -201,6 +212,13 @@ describe('formatRangeEdit', () => {
     expect(edit).not.toBeNull();
     const result = doc.slice(0, edit!.start) + edit!.newText + doc.slice(edit!.end);
     expect(result).toContain('SELECT');
+  });
+
+  it('returns null instead of throwing when the selection sits inside an unparseable statement', () => {
+    const doc = "select a,b from t;\ninsert into t (a) values ('broken);\nselect c,d from u;\n";
+    const start = doc.indexOf('broken');
+    expect(() => formatRangeEdit(doc, start, start + 6, settings(), editor, 'mysql')).not.toThrow();
+    expect(formatRangeEdit(doc, start, start + 6, settings(), editor, 'mysql')).toBeNull();
   });
 });
 
