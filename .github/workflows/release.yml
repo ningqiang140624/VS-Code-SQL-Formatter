@@ -23,14 +23,16 @@ jobs:
     runs-on: ubuntu-latest
     environment: openvsx
     steps:
-      # This repository uses the SHA-256 object format. actions/checkout runs
-      # `git init` with the default SHA-1 format, so pre-create the repository
-      # and fetch by ref name instead of by raw commit id.
-      - name: Prepare SHA-256 git repository
-        run: git init --object-format=sha256 .
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
+      # This repository uses the SHA-256 object format, which actions/checkout
+      # cannot fetch yet (it initializes a SHA-1 repository). Clone manually.
+      - name: Checkout
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth 1 origin "${GITHUB_REF}"
+          git checkout --detach FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: 22
