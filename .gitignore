@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+out/
+*.vsix
+.vscode-test/
+.vscode-test-web/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.tmp-*/
+.workbuddy/

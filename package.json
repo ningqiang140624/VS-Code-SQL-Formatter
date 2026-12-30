@@ -1,0 +1,706 @@
+{
+  "name": "sql-formatter-validator",
+  "displayName": "SQL 格式化与校验",
+  "description": "支持 20 种 SQL 方言的离线 SQL 格式化与实时语法校验插件：39 项配置、中英文界面、零外部依赖。",
+  "version": "0.1.0",
+  "publisher": "ningqiang140624",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1f2937",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "sql",
+    "sql formatter",
+    "format sql",
+    "sql lint",
+    "sql validator",
+    "syntax",
+    "postgresql",
+    "mysql",
+    "mariadb",
+    "transactsql",
+    "bigquery",
+    "snowflake",
+    "plsql",
+    "sqlite",
+    "duckdb",
+    "redshift",
+    "hive",
+    "spark",
+    "trino",
+    "offline",
+    "sql格式化",
+    "sql校验",
+    "sql语法校验",
+    "格式化",
+    "语法检查"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ningqiang140624/VS-Code-SQL-Formatter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ningqiang140624/VS-Code-SQL-Formatter/issues"
+  },
+  "activationEvents": [
+    "onLanguage:sql",
+    "onLanguage:mysql",
+    "onLanguage:mariadb",
+    "onLanguage:pgsql",
+    "onLanguage:postgres",
+    "onLanguage:postgresql",
+    "onLanguage:plsql",
+    "onLanguage:oraclesql",
+    "onLanguage:oracle",
+    "onLanguage:sqlite",
+    "onLanguage:sqlite3",
+    "onLanguage:transactsql",
+    "onLanguage:tsql",
+    "onLanguage:mssql",
+    "onLanguage:sqlserver",
+    "onLanguage:bigquery",
+    "onLanguage:sql-bigquery",
+    "onLanguage:snowflake",
+    "onLanguage:snowflake-sql",
+    "onLanguage:redshift",
+    "onLanguage:hive",
+    "onLanguage:hql",
+    "onLanguage:hive-sql",
+    "onLanguage:spark",
+    "onLanguage:sparksql",
+    "onLanguage:spark-sql",
+    "onLanguage:duckdb",
+    "onLanguage:db2",
+    "onLanguage:db2i",
+    "onLanguage:tidb",
+    "onLanguage:clickhouse",
+    "onLanguage:n1ql",
+    "onLanguage:singlestoredb",
+    "onLanguage:singlestore",
+    "onLanguage:trino",
+    "onLanguage:presto",
+    "onLanguage:prestosql",
+    "onCommand:sqlkit.formatDocument",
+    "onCommand:sqlkit.formatSelection",
+    "onCommand:sqlkit.formatStatement",
+    "onCommand:sqlkit.validateDocument",
+    "onCommand:sqlkit.selectDialect",
+    "onCommand:sqlkit.applyPreset",
+    "onCommand:sqlkit.showOutput",
+    "onCommand:sqlkit.statusMenu"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "%config.title%",
+      "properties": {
+        "sqlkit.dialect": {
+          "type": "string",
+          "default": "auto",
+          "scope": "language-overridable",
+          "enum": [
+            "auto",
+            "bigquery",
+            "clickhouse",
+            "db2",
+            "db2i",
+            "duckdb",
+            "hive",
+            "mariadb",
+            "mysql",
+            "n1ql",
+            "plsql",
+            "postgresql",
+            "redshift",
+            "singlestoredb",
+            "snowflake",
+            "spark",
+            "sql",
+            "sqlite",
+            "tidb",
+            "transactsql",
+            "trino"
+          ],
+          "enumDescriptions": [
+            "%cfg.dialect.enumDescription.0%",
+            "%cfg.dialect.enumDescription.1%",
+            "%cfg.dialect.enumDescription.2%",
+            "%cfg.dialect.enumDescription.3%",
+            "%cfg.dialect.enumDescription.4%",
+            "%cfg.dialect.enumDescription.5%",
+            "%cfg.dialect.enumDescription.6%",
+            "%cfg.dialect.enumDescription.7%",
+            "%cfg.dialect.enumDescription.8%",
+            "%cfg.dialect.enumDescription.9%",
+            "%cfg.dialect.enumDescription.10%",
+            "%cfg.dialect.enumDescription.11%",
+            "%cfg.dialect.enumDescription.12%",
+            "%cfg.dialect.enumDescription.13%",
+            "%cfg.dialect.enumDescription.14%",
+            "%cfg.dialect.enumDescription.15%",
+            "%cfg.dialect.enumDescription.16%",
+            "%cfg.dialect.enumDescription.17%",
+            "%cfg.dialect.enumDescription.18%",
+            "%cfg.dialect.enumDescription.19%",
+            "%cfg.dialect.enumDescription.20%"
+          ],
+          "markdownDescription": "%cfg.dialect.markdownDescription%"
+        },
+        "sqlkit.dialect.autoDetect": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.dialect.autoDetect.markdownDescription%"
+        },
+        "sqlkit.format.enable": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.enable.markdownDescription%"
+        },
+        "sqlkit.format.onSave": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.onSave.markdownDescription%"
+        },
+        "sqlkit.format.keywordCase": {
+          "type": "string",
+          "default": "upper",
+          "enum": [
+            "preserve",
+            "upper",
+            "lower"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.keywordCase.enumDescription.0%",
+            "%cfg.format.keywordCase.enumDescription.1%",
+            "%cfg.format.keywordCase.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.format.keywordCase.description%"
+        },
+        "sqlkit.format.dataTypeCase": {
+          "type": "string",
+          "default": "upper",
+          "enum": [
+            "preserve",
+            "upper",
+            "lower"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.dataTypeCase.enumDescription.0%",
+            "%cfg.format.dataTypeCase.enumDescription.1%",
+            "%cfg.format.dataTypeCase.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.format.dataTypeCase.description%"
+        },
+        "sqlkit.format.functionCase": {
+          "type": "string",
+          "default": "preserve",
+          "enum": [
+            "preserve",
+            "upper",
+            "lower"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.functionCase.enumDescription.0%",
+            "%cfg.format.functionCase.enumDescription.1%",
+            "%cfg.format.functionCase.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.format.functionCase.description%"
+        },
+        "sqlkit.format.identifierCase": {
+          "type": "string",
+          "default": "preserve",
+          "enum": [
+            "preserve",
+            "upper",
+            "lower"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.identifierCase.enumDescription.0%",
+            "%cfg.format.identifierCase.enumDescription.1%",
+            "%cfg.format.identifierCase.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.identifierCase.markdownDescription%"
+        },
+        "sqlkit.format.indentMode": {
+          "type": "string",
+          "default": "editor",
+          "enum": [
+            "editor",
+            "spaces",
+            "tabs"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.indentMode.enumDescription.0%",
+            "%cfg.format.indentMode.enumDescription.1%",
+            "%cfg.format.indentMode.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.format.indentMode.description%"
+        },
+        "sqlkit.format.indentSize": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 8,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.indentSize.markdownDescription%"
+        },
+        "sqlkit.format.expressionWidth": {
+          "type": "integer",
+          "default": 50,
+          "minimum": 1,
+          "maximum": 500,
+          "scope": "language-overridable",
+          "description": "%cfg.format.expressionWidth.description%"
+        },
+        "sqlkit.format.linesBetweenQueries": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 10,
+          "scope": "language-overridable",
+          "description": "%cfg.format.linesBetweenQueries.description%"
+        },
+        "sqlkit.format.logicalOperatorNewline": {
+          "type": "string",
+          "default": "before",
+          "enum": [
+            "before",
+            "after"
+          ],
+          "enumDescriptions": [
+            "%cfg.format.logicalOperatorNewline.enumDescription.0%",
+            "%cfg.format.logicalOperatorNewline.enumDescription.1%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.format.logicalOperatorNewline.description%"
+        },
+        "sqlkit.format.denseOperators": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.denseOperators.markdownDescription%"
+        },
+        "sqlkit.format.newlineBeforeSemicolon": {
+          "type": "boolean",
+          "default": false,
+          "scope": "language-overridable",
+          "description": "%cfg.format.newlineBeforeSemicolon.description%"
+        },
+        "sqlkit.format.paramTypes": {
+          "type": "object",
+          "default": {},
+          "scope": "language-overridable",
+          "additionalProperties": false,
+          "properties": {
+            "positional": {
+              "type": "boolean",
+              "description": "%cfg.format.paramTypes.positional.description%"
+            },
+            "numbered": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "?",
+                  "$",
+                  ":"
+                ]
+              },
+              "description": "%cfg.format.paramTypes.numbered.description%"
+            },
+            "named": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  ":",
+                  "@",
+                  "$"
+                ]
+              },
+              "description": "%cfg.format.paramTypes.named.description%"
+            },
+            "quoted": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  ":",
+                  "@",
+                  "$",
+                  "'"
+                ]
+              },
+              "description": "%cfg.format.paramTypes.quoted.description%"
+            },
+            "custom": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "regex"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "regex": {
+                    "type": "string",
+                    "description": "%cfg.format.paramTypes.custom.regex.description%"
+                  },
+                  "key": {
+                    "type": "string",
+                    "description": "%cfg.format.paramTypes.custom.key.description%"
+                  }
+                }
+              },
+              "description": "%cfg.format.paramTypes.custom.description%"
+            }
+          },
+          "markdownDescription": "%cfg.format.paramTypes.markdownDescription%"
+        },
+        "sqlkit.format.ignoreDirectives": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.ignoreDirectives.markdownDescription%"
+        },
+        "sqlkit.format.maxFileSizeKB": {
+          "type": "integer",
+          "default": 512,
+          "minimum": 16,
+          "maximum": 8192,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.format.maxFileSizeKB.markdownDescription%"
+        },
+        "sqlkit.lint.enable": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "description": "%cfg.lint.enable.description%"
+        },
+        "sqlkit.lint.run": {
+          "type": "string",
+          "default": "onType",
+          "enum": [
+            "onType",
+            "onSave",
+            "manual"
+          ],
+          "enumDescriptions": [
+            "%cfg.lint.run.enumDescription.0%",
+            "%cfg.lint.run.enumDescription.1%",
+            "%cfg.lint.run.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.lint.run.description%"
+        },
+        "sqlkit.lint.delay": {
+          "type": "integer",
+          "default": 300,
+          "minimum": 0,
+          "maximum": 2000,
+          "scope": "language-overridable",
+          "description": "%cfg.lint.delay.description%"
+        },
+        "sqlkit.lint.severity": {
+          "type": "string",
+          "default": "error",
+          "enum": [
+            "error",
+            "warning",
+            "information"
+          ],
+          "enumDescriptions": [
+            "%cfg.lint.severity.enumDescription.0%",
+            "%cfg.lint.severity.enumDescription.1%",
+            "%cfg.lint.severity.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.lint.severity.description%"
+        },
+        "sqlkit.lint.rules": {
+          "type": "object",
+          "default": {},
+          "scope": "language-overridable",
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "off",
+              "info",
+              "information",
+              "warning",
+              "error"
+            ]
+          },
+          "markdownDescription": "%cfg.lint.rules.markdownDescription%"
+        },
+        "sqlkit.lint.maxDiagnostics": {
+          "type": "integer",
+          "default": 50,
+          "minimum": 1,
+          "maximum": 200,
+          "scope": "language-overridable",
+          "description": "%cfg.lint.maxDiagnostics.description%"
+        },
+        "sqlkit.lint.maxFileSizeKB": {
+          "type": "integer",
+          "default": 512,
+          "minimum": 16,
+          "maximum": 8192,
+          "scope": "language-overridable",
+          "description": "%cfg.lint.maxFileSizeKB.description%"
+        },
+        "sqlkit.lint.unsupportedDialect": {
+          "type": "string",
+          "default": "skip",
+          "enum": [
+            "skip",
+            "warn"
+          ],
+          "enumDescriptions": [
+            "%cfg.lint.unsupportedDialect.enumDescription.0%",
+            "%cfg.lint.unsupportedDialect.enumDescription.1%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.lint.unsupportedDialect.description%"
+        },
+        "sqlkit.lint.maxMessageLength": {
+          "type": "integer",
+          "default": 160,
+          "minimum": 40,
+          "maximum": 1000,
+          "scope": "language-overridable",
+          "description": "%cfg.lint.maxMessageLength.description%"
+        },
+        "sqlkit.lint.ignoreComments": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.lint.ignoreComments.markdownDescription%"
+        },
+        "sqlkit.lint.skipTemplates": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.lint.skipTemplates.markdownDescription%"
+        },
+        "sqlkit.lint.longLineLength": {
+          "type": "integer",
+          "default": 120,
+          "minimum": 40,
+          "maximum": 500,
+          "scope": "language-overridable",
+          "description": "%cfg.lint.longLineLength.description%"
+        },
+        "sqlkit.completion.enable": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.completion.enable.markdownDescription%"
+        },
+        "sqlkit.completion.keywords": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "description": "%cfg.completion.keywords.description%"
+        },
+        "sqlkit.completion.functions": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "description": "%cfg.completion.functions.description%"
+        },
+        "sqlkit.completion.dataTypes": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "description": "%cfg.completion.dataTypes.description%"
+        },
+        "sqlkit.completion.snippets": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "description": "%cfg.completion.snippets.description%"
+        },
+        "sqlkit.completion.documentSymbols": {
+          "type": "boolean",
+          "default": true,
+          "scope": "language-overridable",
+          "markdownDescription": "%cfg.completion.documentSymbols.markdownDescription%"
+        },
+        "sqlkit.completion.case": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "upper",
+            "lower"
+          ],
+          "enumDescriptions": [
+            "%cfg.completion.case.enumDescription.0%",
+            "%cfg.completion.case.enumDescription.1%",
+            "%cfg.completion.case.enumDescription.2%"
+          ],
+          "scope": "language-overridable",
+          "description": "%cfg.completion.case.description%"
+        },
+        "sqlkit.completion.maxFileSizeKB": {
+          "type": "integer",
+          "default": 512,
+          "minimum": 16,
+          "maximum": 8192,
+          "scope": "language-overridable",
+          "description": "%cfg.completion.maxFileSizeKB.description%"
+        },
+        "sqlkit.ui.statusBar": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "%cfg.ui.statusBar.description%"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "sqlkit.formatDocument",
+        "title": "%cmd.formatDocument.title%",
+        "category": "SQL",
+        "enablement": "sqlkit.isSqlDocument"
+      },
+      {
+        "command": "sqlkit.formatSelection",
+        "title": "%cmd.formatSelection.title%",
+        "category": "SQL",
+        "enablement": "sqlkit.isSqlDocument"
+      },
+      {
+        "command": "sqlkit.formatStatement",
+        "title": "%cmd.formatStatement.title%",
+        "category": "SQL",
+        "enablement": "sqlkit.isSqlDocument"
+      },
+      {
+        "command": "sqlkit.validateDocument",
+        "title": "%cmd.validateDocument.title%",
+        "category": "SQL",
+        "enablement": "sqlkit.isSqlDocument"
+      },
+      {
+        "command": "sqlkit.selectDialect",
+        "title": "%cmd.selectDialect.title%",
+        "category": "SQL"
+      },
+      {
+        "command": "sqlkit.applyPreset",
+        "title": "%cmd.applyPreset.title%",
+        "category": "SQL"
+      },
+      {
+        "command": "sqlkit.showOutput",
+        "title": "%cmd.showOutput.title%",
+        "category": "SQL"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "sqlkit.formatDocument",
+          "when": "sqlkit.isSqlDocument"
+        },
+        {
+          "command": "sqlkit.formatSelection",
+          "when": "sqlkit.isSqlDocument"
+        },
+        {
+          "command": "sqlkit.formatStatement",
+          "when": "sqlkit.isSqlDocument"
+        },
+        {
+          "command": "sqlkit.validateDocument",
+          "when": "sqlkit.isSqlDocument"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "sqlkit.formatDocument",
+          "when": "sqlkit.isSqlDocument",
+          "group": "1_modification@1"
+        },
+        {
+          "command": "sqlkit.formatSelection",
+          "when": "sqlkit.isSqlDocument && editorHasSelection",
+          "group": "1_modification@2"
+        },
+        {
+          "command": "sqlkit.formatStatement",
+          "when": "sqlkit.isSqlDocument",
+          "group": "1_modification@3"
+        },
+        {
+          "command": "sqlkit.validateDocument",
+          "when": "sqlkit.isSqlDocument",
+          "group": "1_modification@4"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "sqlkit.formatStatement",
+        "key": "ctrl+alt+f",
+        "mac": "ctrl+alt+f",
+        "when": "editorTextFocus && editorLangId == sql"
+      }
+    ]
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true,
+      "description": "%capabilities.untrustedWorkspaces.description%"
+    },
+    "virtualWorkspaces": true
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "node esbuild.js --production",
+    "vscode:prepublish": "npm run package",
+    "vsix": "node -e \"require('fs').mkdirSync('build',{recursive:true})\" && vsce package --no-dependencies --out build/sql-formatter-validator.vsix",
+    "publish:ovsx": "ovsx publish build/sql-formatter-validator.vsix --skip-duplicate"
+  },
+  "dependencies": {
+    "node-sql-parser": "5.4.0",
+    "sql-formatter": "15.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "ovsx": "1.5.0",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

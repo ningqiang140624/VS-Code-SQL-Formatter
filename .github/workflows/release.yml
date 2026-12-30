@@ -1,0 +1,50 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the packaged VSIX to Open VSX
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: openvsx
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check-types
+      - run: npm test
+      - name: Check tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: Package VSIX
+        run: mkdir -p build
+        npx vsce package --no-dependencies --out build/sql-formatter-validator.vsix
+      - name: List VSIX contents
+        run: npx vsce ls --no-dependencies
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsix
+          path: build/sql-formatter-validator.vsix
+      - name: Publish to Open VSX
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publish
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: npx ovsx publish build/sql-formatter-validator.vsix -p "$OVSX_PAT" --skip-duplicate
